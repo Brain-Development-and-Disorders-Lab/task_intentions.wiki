@@ -13,8 +13,8 @@ The same build runs in two contexts:
 - [Screens](Screens): every screen and what it records
 - [Configuration](Configuration): manipulations and features, and where to set them
 - [Operating Modes](Operating-Modes): online, offline, development, test partner, button input
-- [Running on Gorilla](Running-on-Gorilla)
-- [Running Offline (Electron)](Running-Offline-Electron)
+- [Running Online](Running-Online)
+- [Running Offline](Running-Offline)
 - [Button Input and MRI](Button-Input-and-MRI)
 
 ### Task components
