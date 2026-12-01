@@ -1,5 +1,3 @@
-# Architecture
-
 ## Libraries
 
 | Library                                                                          | Use                                                                                                       |
