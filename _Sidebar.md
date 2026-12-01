@@ -6,8 +6,8 @@
 - [Screens](Screens)
 - [Configuration](Configuration)
 - [Operating Modes](Operating-Modes)
-- [Running on Gorilla](Running-on-Gorilla)
-- [Running Offline (Electron)](Running-Offline-Electron)
+- [Running Online](Running-Online)
+- [Running Offline](Running-Offline)
 - [Button Input and MRI](Button-Input-and-MRI)
 
 **Task components**
