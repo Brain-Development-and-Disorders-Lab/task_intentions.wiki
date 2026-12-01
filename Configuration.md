@@ -1,5 +1,3 @@
-# Configuration
-
 Settings are in two groups, both defined in `src/configuration.ts`:
 
 - **Manipulations** change the experiment design. On Gorilla they are read from the Gorilla manipulations; in the Electron app they are read from `config.json`.
