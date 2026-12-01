@@ -1,5 +1,3 @@
-# Cyberball
-
 With `enableCyberball`, a ball-tossing game is played with two partners before stage one.
 
 ## Sequence
