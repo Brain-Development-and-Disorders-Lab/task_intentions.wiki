@@ -1,5 +1,3 @@
-# Button Input and MRI
-
 Set `useButtonInput: true` to run the task with a button box, for example in an MRI scanner. Key bindings are defined in `src/bindings.ts`.
 
 | Key | Name       | Use                                                              |
