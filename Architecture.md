@@ -13,14 +13,15 @@
 
 ## Start-up (`src/index.tsx`)
 
-1. In Electron, copy `window.electron.config` into `Configuration.manipulations` and `Configuration.features`.
+1. In Electron, copy `window.electron.config` into `Configuration.manipulations`, `Configuration.features` and `BINDINGS` (`src/bindings.ts`).
 2. Create the neurocog `Experiment`. On Gorilla, this replaces the manipulations with the Gorilla values. The instance is available as `window.Experiment`.
-3. Register a key listener that records MRI trigger timestamps.
+3. Register a key listener that records MRI trigger timestamps (the `SIGNAL` key).
 4. Create the experiment ID, start the [local backup](Data-Output#local-backup), and in Electron save the configuration file.
 5. Generate the social status values and store them in the experiment state.
-6. Create `window.Compute` (WebR is not started yet).
-7. Make the partner avatar names unique for this run.
-8. Build the timeline from the configuration, and call `experiment.start()`.
+6. Register an error listener that, in Electron, saves the data collected so far.
+7. Create `window.Compute` and start the WebR setup.
+8. Make the partner avatar names unique for this run.
+9. Build the timeline from the configuration, and call `experiment.start()`.
 
 ## Running a custom screen
 
@@ -40,6 +41,7 @@ timeline node { type: "intentions-game", display, ...parameters }
 screen calls props.handler(...)  →  Handler method writes into the dataframe  →  finish()
   ├─ set trialDuration
   ├─ unmount React
+  ├─ on `end`, copy signalTimestamps from the state
   ├─ append the dataframe to the local backup (and mark the run completed on `end`)
   └─ jsPsych.finishTrial(dataframe)
 ```
@@ -57,20 +59,22 @@ neurocog's experiment state (`window.Experiment.getState()`) holds values shared
 | `experimentID`                                     | `index.tsx`                  | `plugin.ts`                                                 |
 | `participantID`                                    | `plugin.ts`                  | `plugin.ts`                                                 |
 | `participantAvatar`                                | Avatar selection             | Trial, Summary, Status component                            |
-| `partnerAvatar`, `refreshPartner`                  | Loaded, Trial                | Loaded, Trial, Status preview, Status component             |
+| `partnerAvatar`                                    | Matching Loading screens     | Loaded, Trial, Status preview, Status component             |
 | `partnerChoices`                                   | Loading (stage-two matching) | Trial (stage two)                                           |
 | `signalTimestamps`                                 | `index.tsx` key listener     | `plugin.ts` (`end` row)                                     |
 | `cyberballPartnerAID`, `cyberballPartnerBID`       | Loaded (`matchingCyberball`) | Cyberball                                                   |
 | Status values (see [Social Status](Social-Status)) | `index.tsx`                  | Trial, Status preview, Loaded, Cyberball, `Handler.loading` |
 
-Partner avatars advance through `Configuration.avatars.names.partner`: the first stage trial sets `refreshPartner`, and the next `matchingIntentions` Loaded screen moves to the next partner name.
+`partnerAvatar` is the index of the current partner in `Configuration.avatars.names.partner`. The `matchingIntentions` Loading screen before each stage sets it to `0`, `1` or `2` when it starts (`matching()` in `src/index.tsx`).
 
 ## WebR
 
 `Compute` (`src/classes/Compute.ts`) owns the WebR instance:
 
-- `setup()` starts WebR, installs packages and evaluates the R script. Called by the first Loading screen (`runComputeSetup: true`).
-- `submit(data)` runs `model_wrapper()` on the stage-one choices and returns the parsed result. Called by the stage-two Loading screen (`runComputeOperation: true`).
+- `setup()` starts WebR, installs and checks the packages, and evaluates the R script. Called in `src/index.tsx` when the page loads. The first Loading screen (`runComputeSetup: true`) waits for it.
+- `runModel(choices)` waits for the setup, runs `model_wrapper()` on the stage-one choices, and returns the checked result. Called when the stage-two instructions start. The stage-two Loading screen (`runComputeOperation: true`) waits for it.
+
+Each method runs once and returns the same promise to every caller. A step that fails or exceeds its time limit rejects with a `ComputeError` naming the step, and `endWithError` (`src/util.ts`) saves the data in Electron and shows the error screen.
 
 WebR runs R in a web worker. In Electron, `dist/` is served from a custom `app://` protocol, because the worker cannot be started from `file://` pages.
 
@@ -81,9 +85,9 @@ See [Partner Model](Partner-Model).
 `electron/main.js`:
 
 1. On macOS, quits with instructions if the app is running from App Translocation.
-2. Finds `config.json` (beside the `.exe` or `.app`; the repository root when not packaged), creates it from `config.default.json` if missing, and validates it against `config.default.json`.
+2. Finds `config.json` (beside the `.exe` or `.app`; the repository root when not packaged), creates it from `config.default.json` if missing, and validates it with `loadConfig` (`electron/config.js`): sections and settings must exist in `config.default.json` with the same types, `partner` must be `"default"` or `"test"`, and each key binding must be a single character not used by another binding. `loadConfig` returns `{ manipulations, features, bindings }`, with defaults for missing settings. If the file is not valid, the app shows the error and quits.
 3. Serves `dist/` from `app://task/`.
-4. Saves `<experimentID>_config.json` to Downloads when the task sends `save-configuration`.
+4. Saves `<experimentID>_config.json` to Downloads when the task sends `save-configuration`. It contains `experimentID`, `appVersion`, `configPath`, `savedAt`, `manipulations`, `features` and `bindings`.
 5. Saves every download to Downloads without a dialog, renaming the task CSV to `<experimentID>_data.csv`.
 6. Opens a maximised window, passing the configuration to the preload script as a command-line argument.
 

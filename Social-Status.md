@@ -36,4 +36,4 @@ With `enableSocialStatusQuestionnaire`, the participant answers five questions (
 
 ## Status introduction trial
 
-Shown before the first game when any status display is enabled. It is a stage-one practice trial (5/9 vs 9/9) with the status bar highlighted and the rest of the screen dimmed, with the message: "During some stages, you will be able to see your social standing in relation to your partner, based on the information you just provided. This example shows your partner with a lower standing." The participant presses **Continue**; no option is chosen.
+Shown before the first game when any of `enableStatusPhaseOne/Two/Three` or `enableCyberball` is on. It is a stage-one practice trial (5/9 vs 9/9) with the status bar highlighted and the rest of the screen dimmed, with the message: "During some stages, you will be able to see your social standing in relation to your partner, based on the information you just provided. This example shows your partner with a lower standing." The participant presses **Continue**; no option is chosen.

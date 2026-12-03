@@ -4,7 +4,7 @@ With `enableCyberball`, a ball-tossing game is played with two partners before s
 
 1. Overview instructions say there are two games, then two pages explain the ball-tossing game.
 2. Avatar selection.
-3. _(If enabled)_ Social status questionnaire, and the status introduction trial.
+3. _(If enabled)_ Social status questionnaire, then the status introduction trial (always shown with Cyberball; see [Social Status](Social-Status#status-introduction-trial)).
 4. Loading: "Finding you partners..." (11–16 s).
 5. "Partners found!" with both partners' avatars (2 s). Each partner gets a random 8-character ID, which also sets their avatar.
 6. The game.

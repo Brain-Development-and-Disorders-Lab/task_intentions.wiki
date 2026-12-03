@@ -2,6 +2,8 @@ Screens are rendered by the custom jsPsych plugin (`src/plugin.ts`) based on the
 
 Some screens advance on a timer. The others wait for the participant.
 
+Keys named on this page are the defaults; see [Button Input and MRI](Button-Input-and-MRI).
+
 ## Standard jsPsych screens
 
 | Screen          | Plugin             | Notes                                                                                            |
@@ -37,12 +39,12 @@ Some screens advance on a timer. The others wait for the participant.
 
 Shows a world map, a spinner and a message that depends on the `state` parameter:
 
-| `state`              | Message                                | Duration                                                                                             |
-| -------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `default`            | Experiment Loading...                  | Until WebR setup finishes, at least 10 s                                                             |
-| `social`             | Generating relative social standing... | Random, 2 to 5 s                                                                                     |
-| `matchingCyberball`  | Finding you partners...                | Random, 11 to 16 s                                                                                   |
-| `matchingIntentions` | Finding you a partner...               | Random, 11 to 16 s. Before stage two, runs the [Partner Model](Partner-Model) instead, at least 12 s |
+| `state`              | Message                                | Duration                                                                                          |
+| -------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `default`            | Experiment Loading...                  | Until WebR setup finishes                                                                         |
+| `social`             | Generating relative social standing... | Random, 2 to 5 s                                                                                  |
+| `matchingCyberball`  | Finding you partners...                | Random, 11 to 16 s                                                                                |
+| `matchingIntentions` | Finding you a partner...               | Random, 11 to 16 s. Before stage two, also waits for the [Partner Model](Partner-Model) to finish |
 
 ### Loaded
 
@@ -96,7 +98,7 @@ Two pages of mental health resources (UK, then US) with links. Shown last when `
 
 ### End
 
-"Game finished!", "Thank you for participating in this research." and "You will be redirected in 5 seconds." After 5 seconds the trial ends and the data is saved.
+"Game finished!" and "Thank you for participating in this research.", plus "You will be redirected in 5 seconds." except in the desktop app. After 5 seconds the trial ends and the data is saved.
 
 ### Questionnaires
 
@@ -104,4 +106,4 @@ See [Questionnaires](Questionnaires) for the Inference, Classification, Agency, 
 
 ## Error screen
 
-If the task stops because of an error (for example, the partner model returns no partner decisions), [neurocog](https://github.com/Brain-Development-and-Disorders-Lab/Neurocog.js) replaces the page with "Oh no!", the error message, and a contact email address (`contact` in `src/configuration.ts`).
+If the task stops because of an error (for example, an R package did not install, the partner model returned output that is not valid, or a WebR step did not finish within 3 minutes), [neurocog](https://github.com/Brain-Development-and-Disorders-Lab/Neurocog.js) replaces the page with "Oh no!", "It looks like an error has occurred.", the error message, and a contact email address (`contact` in `src/configuration.ts`).

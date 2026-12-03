@@ -2,13 +2,13 @@
 
 All contexts use the same webpack build. [neurocog](https://github.com/Brain-Development-and-Disorders-Lab/Neurocog.js) detects whether the task is running on Gorilla and switches how manipulations are read and data is saved.
 
-| Context            | How it runs                                         | Manipulations from     | Data saved to                | Internet needed                      |
-| ------------------ | --------------------------------------------------- | ---------------------- | ---------------------------- | ------------------------------------ |
-| Gorilla            | `dist/index.js` uploaded to a Gorilla task          | Gorilla manipulations  | Gorilla, after each trial    | Yes                                  |
-| Electron app       | Desktop app for Windows (x64) and macOS (universal) | `config.json`          | Downloads folder, at the end | No (with `useOfflinePackages: true`) |
-| Development server | `pnpm start`, http://localhost:8080                 | `src/configuration.ts` | Browser download at the end  | No (with `useOfflinePackages: true`) |
+| Context            | How it runs                                         | Manipulations from     | Data saved to                | Internet needed |
+| ------------------ | --------------------------------------------------- | ---------------------- | ---------------------------- | --------------- |
+| Gorilla            | `dist/index.js` uploaded to a Gorilla task          | Gorilla manipulations  | Gorilla, after each trial    | Yes             |
+| Electron app       | Desktop app for Windows (x64) and macOS (universal) | `config.json`          | Downloads folder, at the end | No              |
+| Development server | `pnpm start`, http://localhost:8080                 | `src/configuration.ts` | Browser download at the end  | No              |
 
-See [Running on Gorilla](Running-on-Gorilla) and [Running Offline (Electron)](Running-Offline-Electron).
+See [Running Online](Running-Online) and [Running Offline](Running-Offline).
 
 ### Development server
 
@@ -22,25 +22,27 @@ See [Running on Gorilla](Running-on-Gorilla) and [Running Offline (Electron)](Ru
 
 ## Input modes
 
-| Mode            | Setting                 | Controls                                                                                                                    |
-| --------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Mouse (default) | `useButtonInput: false` | Click options, buttons and inputs                                                                                           |
-| Button input    | `useButtonInput: true`  | Keys 1, 2 and 3 from a button box, plus MRI trigger and facilitator keys. See [Button Input and MRI](Button-Input-and-MRI). |
+| Mode            | Setting                 | Controls                                                                                                                                       |
+| --------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mouse (default) | `useButtonInput: false` | Click options, buttons and inputs                                                                                                              |
+| Button input    | `useButtonInput: true`  | Three keys from a button box (1, 2 and 3 by default), plus MRI trigger and facilitator keys. See [Button Input and MRI](Button-Input-and-MRI). |
 
 ## Trial sets
 
-| `partner`   | Trial file         | Trials per stage |
-| ----------- | ------------------ | ---------------- |
-| `"default"` | `data/default.csv` | 36, 54, 36       |
-| `"test"`    | `data/test.csv`    | 24, 24, 24       |
+| `partner`   | Trials                                    | Trials per stage |
+| ----------- | ----------------------------------------- | ---------------- |
+| `"default"` | Every trial in `data/default.csv`         | 36, 54, 36       |
+| `"test"`    | First 10 trials of each stage in the file | 10, 10, 10       |
 
 The instruction text does not change with the trial set.
 
 ## R package source
 
-| `useOfflinePackages` | WebR runtime and R packages loaded from                          |
-| -------------------- | ---------------------------------------------------------------- |
-| `true`               | `webr/` and `packages/` in the build, served beside `index.html` |
-| `false`              | The public WebR servers                                          |
+The task chooses where to load the WebR runtime and R packages from (`shouldUseOfflinePackages` in `src/classes/Compute.ts`):
 
-`dist/index.js` alone does not contain `webr/` or `packages/`, so Gorilla needs `useOfflinePackages: false`. The Electron app and the development server serve the whole `dist/` folder, so they can use `true`.
+| Context                          | WebR runtime and R packages loaded from                          |
+| -------------------------------- | ---------------------------------------------------------------- |
+| Electron app, development server | `webr/` and `packages/` in the build, served beside `index.html` |
+| Gorilla                          | The public WebR servers (r-wasm CDN)                             |
+
+Only `dist/index.js` is uploaded to Gorilla, so it does not have `webr/` or `packages/`. The Electron app and the development server serve the whole `dist/` folder. No setting is needed.

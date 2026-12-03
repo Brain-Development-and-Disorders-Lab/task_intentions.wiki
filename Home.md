@@ -11,7 +11,7 @@ The same build runs in two contexts:
 
 - [Task Overview](Task-Overview): stages, trial types, timeline order and scoring
 - [Screens](Screens): every screen and what it records
-- [Configuration](Configuration): manipulations and features, and where to set them
+- [Configuration](Configuration): manipulations, features and key bindings, and where to set them
 - [Operating Modes](Operating-Modes): online, offline, development, test partner, button input
 - [Running Online](Running-Online)
 - [Running Offline](Running-Offline)

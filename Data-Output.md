@@ -1,10 +1,10 @@
 ## Where data is saved
 
-| Context                | When                    | Output                                                                                                                                    |
-| ---------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Gorilla                | After each trial        | Sent to Gorilla by neurocog (`gorilla.metric`)                                                                                            |
-| Electron app           | End screen, and at load | `<experimentID>_data.csv` and `<experimentID>_config.json` in Downloads. See [Running Offline (Electron)](Running-Offline-Electron#data). |
-| Browser (`pnpm start`) | End screen              | Browser download `experiment_complete_<timestamp>.csv`                                                                                    |
+| Context                | When                                                           | Output                                                                                                                                                                  |
+| ---------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gorilla                | After each trial                                               | Sent to Gorilla by neurocog (`gorilla.metric`)                                                                                                                          |
+| Electron app           | At load (configuration); end of the task or first error (data) | `<experimentID>_config.json` (`manipulations`, `features` and `bindings` used) and `<experimentID>_data.csv` in Downloads. See [Running Offline](Running-Offline#data). |
+| Browser (`pnpm start`) | End screen                                                     | Browser download `experiment_complete_<timestamp>.csv`                                                                                                                  |
 
 In every context, the task also keeps a [local backup](#local-backup).
 
@@ -82,9 +82,9 @@ Values are described in [Questionnaires](Questionnaires).
 
 ### MRI
 
-| Column             | Description                                                                                          |
-| ------------------ | ---------------------------------------------------------------------------------------------------- |
-| `signalTimestamps` | On the `end` row: every `5` key press during the task (ms since the Unix epoch). `[]` on other rows. |
+| Column             | Description                                                                                                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `signalTimestamps` | On the `end` row: every press of the `SIGNAL` key, `5` by default, during the task (ms since the Unix epoch). `[]` on other rows. See [Button Input and MRI](Button-Input-and-MRI). |
 
 ## Columns from standard jsPsych plugins
 

@@ -27,9 +27,9 @@ neurocog replaces each value in `manipulations` with the Gorilla manipulation of
 - Boolean manipulations are `true` only when the Gorilla value is the text `true`. Any other value is `false`.
 - `partner` is used as given (`default` or `test`).
 
-Set `useOfflinePackages` to `false`. The R runtime and packages are then downloaded from the public WebR servers when the task loads.
+The WebR runtime and the R packages are downloaded from the r-wasm CDN when the task loads, as only `index.js` is uploaded. No manipulation is needed for this, and a `useOfflinePackages` manipulation left over from earlier versions is ignored. See [Partner Model](Partner-Model#setup).
 
-Features (`enableFullscreen`, `enablePreviousExperimentPrompt`, `enableTutorialOverlay`) cannot be set from Gorilla. They keep the values from `src/configuration.ts` at build time.
+Features (`enableFullscreen`, `enablePreviousExperimentPrompt`, `enableTutorialOverlay`) and key bindings cannot be set from Gorilla. They keep the values from `src/configuration.ts` and `src/bindings.ts` at build time. See [Button Input and MRI](Button-Input-and-MRI).
 
 ## Data
 

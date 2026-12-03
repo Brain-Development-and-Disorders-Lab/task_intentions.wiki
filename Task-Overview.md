@@ -4,16 +4,16 @@ The task has three stages. Before each stage the participant is matched with a n
 
 | Stage | `display` value | Who chooses                                        | Trials (`partner: "default"`) | Trials (`partner: "test"`) |
 | ----- | --------------- | -------------------------------------------------- | ----------------------------- | -------------------------- |
-| One   | `playerChoice`  | The participant splits the points                  | 36                            | 24                         |
-| Two   | `playerGuess`   | The partner splits the points; participant guesses | 54                            | 24                         |
-| Three | `playerChoice2` | The participant splits the points                  | 36                            | 24                         |
+| One   | `playerChoice`  | The participant splits the points                  | 36                            | 10                         |
+| Two   | `playerGuess`   | The partner splits the points; participant guesses | 54                            | 10                         |
+| Three | `playerChoice2` | The participant splits the points                  | 36                            | 10                         |
 
 Each trial shows two options. Each option gives a number of points to the participant and a number to the partner.
 
 - **Stages one and three:** the participant picks the option they want. The points for that option are added to each player.
 - **Stage two:** the participant guesses which option the partner will pick. The points for the partner's actual choice are added, and each correct guess adds 10 bonus points for the participant. A "Correct guesses" counter is shown below the options.
 
-Trial values for stages one and three come from `data/default.csv` (or `data/test.csv`), filtered by the `display` column and shuffled. In stage two, the option values and the partner's choice on each trial come from the [Partner Model](Partner-Model), which is fitted to the participant's stage-one choices.
+Trials come from `data/default.csv`, filtered by the `display` column and shuffled. With `partner: "test"`, only the first 10 rows of each stage are used. Stages one and three use the option values in the file. In stage two, the option values and the partner's choice on each trial come from the [Partner Model](Partner-Model), which is fitted to the participant's stage-one choices.
 
 ## Practice trials
 
@@ -46,7 +46,7 @@ Items in _italics_ depend on the [Configuration](Configuration). A jsPsych progr
 
 1. _Participant ID entry_ (`requireID`)
 2. _Fullscreen prompt_ (`enableFullscreen`)
-3. Loading screen: "Experiment Loading...". Starts WebR and loads the R packages and model.
+3. Loading screen: "Experiment Loading...". WebR, the R packages and the model start loading when the page opens; this screen waits until they are ready.
 4. _Controls instructions_ (`useButtonInput`)
 5. Overview instructions. When `enableCyberball` is on, these also explain the ball-tossing game.
 6. Avatar selection
@@ -54,7 +54,7 @@ Items in _italics_ depend on the [Configuration](Configuration). A jsPsych progr
 8. _Status introduction_ (any `enableStatusPhase*` or `enableCyberball`): a practice trial with the status bar highlighted and an explanation
 9. _Cyberball_ (`enableCyberball`): partner matching, the game, then a closing instructions page
 10. **Stage one:** instructions, 3 practice trials, 2 attention checks, partner matching, _status preview_ (`enableStatusPhaseOne`), _waiting screens_ (`useButtonInput`), stage trials
-11. **Stage two:** instructions, 3 practice trials, 2 attention checks, partner matching (runs the partner model), _status preview_ (`enableStatusPhaseTwo`), _waiting screens_ (`useButtonInput`), stage trials, then the Inference and Classification questionnaires
+11. **Stage two:** instructions, 3 practice trials, 2 attention checks, partner matching (waits for the partner model, which starts when the stage-two instructions open), _status preview_ (`enableStatusPhaseTwo`), _waiting screens_ (`useButtonInput`), stage trials, then the Inference and Classification questionnaires
 12. **Stage three:** instructions, 1 attention check, partner matching, _status preview_ (`enableStatusPhaseThree`), _waiting screens_ (`useButtonInput`), stage trials, then the Summary screen and the Agency question
 13. _Ending questionnaires_ (`enableEndingQuestionnaires`): Screentime, DASS-21, Demographics, then the mental health resources page
 14. End screen (5 seconds), then the data is saved (see [Data Output](Data-Output))

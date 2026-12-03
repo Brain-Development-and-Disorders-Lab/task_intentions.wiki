@@ -37,7 +37,7 @@ src/
   index.tsx                 Builds the jsPsych timeline and starts the experiment
   plugin.ts                 Custom jsPsych plugin that runs every React screen
   configuration.ts          Manipulations, features and other settings
-  bindings.ts               Button-input and MRI key bindings
+  bindings.ts               Button-input, MRI trigger and facilitator key bindings
   theme.ts                  Grommet theme
   util.ts                   Points, local backup, status generation, React-to-HTML
   classes/
@@ -52,12 +52,14 @@ src/
   scss/styles.scss          Global styles
 types/                      Shared TypeScript types, and the *.csv module declaration
 data/
-  default.csv, test.csv     Trial values for each stage
-  packages/                 R package repository for offline WebR
+  README.md                 Trial file and R package notes
+  default.csv               Trial values for each stage
+  packages/                 R package repository, used in Electron and the development server
 electron/
   main.js                   Electron main process: config.json, window, saving files
+  config.js                 Reads and validates config.json (loadConfig)
   preload.js                Exposes window.electron to the task
-  config.default.json       Default config.json, and the list of allowed settings
+  config.default.json       Default config.json (manipulations, features, bindings), and the list of allowed settings
   icon.png, icon.ico        App icons
 test/                       Jest tests, mirroring src/
 webpack.config.js           Build configuration
@@ -71,10 +73,12 @@ See [Architecture](Architecture) for how these fit together.
 
 | Path         | Contents                                         |
 | ------------ | ------------------------------------------------ |
-| `index.js`   | The whole task, including the trial CSV files    |
+| `index.js`   | The whole task, including the trial CSV file     |
 | `index.html` | Page that loads `index.js`                       |
 | `webr/`      | WebR runtime, copied from the `webr` npm package |
 | `packages/`  | R packages, copied from `data/packages/bin`      |
+
+`webr/` and `packages/` are used in Electron and the development server. On Gorilla, only `index.js` is uploaded, and WebR and the R packages load from the r-wasm CDN. See [Partner Model](Partner-Model#setup).
 
 All dependencies are bundled by webpack, so they are listed in `devDependencies`.
 
@@ -84,9 +88,7 @@ The Electron packages contain `electron/` (without the icon source files) and `d
 
 Tests are in `test/`, using Jest, ts-jest and Testing Library with a jsdom environment (`jest.environment.js`). `jest.config.js` maps `src/` and `test/` imports and replaces styles and `d3-random` with mocks (`test/__mocks__/`).
 
-`test/electron/config.test.ts` checks that `electron/config.default.json` matches the manipulations and features in `src/configuration.ts`.
-
-`test/input_test.js` is not a Jest test. It is a script to paste into the browser console to send random button-input key presses to the task.
+`test/electron/config.test.ts` checks that `electron/config.default.json` matches the manipulations and features in `src/configuration.ts` and the keys in `src/bindings.ts`, and that `loadConfig` rejects invalid settings.
 
 ## Common changes
 
@@ -105,7 +107,11 @@ See [Configuration](Configuration#adding-a-manipulation).
 
 ### Change the trial values
 
-Edit `data/default.csv` or `data/test.csv`. Rows are selected by the `display` column (`playerChoice`, `playerGuess`, `playerChoice2`). Rows with other values are ignored. Stage-two values come from the partner model; see [Partner Model](Partner-Model).
+Edit `data/default.csv`. With `partner: "test"`, the first 10 rows of each stage are used. Rows are selected by the `display` column (`playerChoice`, `playerGuess`, `playerChoice2`). Rows with other values are ignored. Stage-two values come from the partner model; see [Partner Model](Partner-Model).
+
+### Change the default key bindings
+
+Edit `src/bindings.ts` and the `bindings` section of `electron/config.default.json`, which must match (checked by `test/electron/config.test.ts`). Each key must be a single character. In the desktop app, keys can also be changed in `config.json` without rebuilding; see [Button Input and MRI](Button-Input-and-MRI).
 
 ### Change the instructions
 
